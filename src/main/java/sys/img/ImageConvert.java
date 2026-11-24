@@ -1,5 +1,5 @@
 // code by jph
-package sys.col;
+package sys.img;
 
 import java.awt.Dimension;
 import java.awt.Graphics2D;
