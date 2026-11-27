@@ -114,7 +114,7 @@ public enum Midi {
     return CLIP.applyAsInt(value);
   }
 
-  private static final Scalar BASE = SI.PER_MINUTE.quantity(60000000);
+  private static final Scalar BASE = SI.PER_MINUTE.equipWithUnit(60000000);
 
   /** @param data with at least 6 bytes to read from
    * @return with unit min^-1 */
