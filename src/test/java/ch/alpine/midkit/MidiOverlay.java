@@ -11,7 +11,7 @@ import javax.sound.midi.Receiver;
 import javax.sound.midi.ShortMessage;
 
 import ch.alpine.bridge.ref.FieldsEditorParam;
-import ch.alpine.bridge.ref.ann.FieldFuse;
+import ch.alpine.bridge.ref.Fuse;
 import ch.alpine.bridge.ref.ann.ReflectionMarker;
 import ch.alpine.bridge.ref.util.DialogFieldsEditor;
 import ch.alpine.bridge.ref.util.FieldsEditor;
@@ -21,12 +21,9 @@ import ch.alpine.midkit.put.MidiPutPredicate;
 @ReflectionMarker
 public class MidiOverlay {
   public final SingleTone singleTone = new SingleTone();
-  @FieldFuse
-  public transient Boolean program_change = false;
-  @FieldFuse
-  public transient Boolean on = false;
-  @FieldFuse
-  public transient Boolean off = false;
+  public transient Fuse program_change = Fuse.init();
+  public transient Fuse on = Fuse.init();
+  public transient Fuse off = Fuse.init();
 
   static void main() throws Exception {
     LookAndFeels.autoDetect();
@@ -56,19 +53,16 @@ public class MidiOverlay {
       public void run() {
         try {
           int channel = midiOverlay.singleTone.channel;
-          if (midiOverlay.program_change) {
-            midiOverlay.program_change = false;
+          if (midiOverlay.program_change.getAndClear()) {
             receiver.send(new ShortMessage(ShortMessage.PROGRAM_CHANGE, channel, midiOverlay.singleTone.instrumentSelection.midiInstrument.ordinal(), 0), -1); // select
                                                                                                                                                                // piano
           }
           int pitch = midiOverlay.singleTone.pitch.intValue();
           int vel = midiOverlay.singleTone.vel.intValue();
-          if (midiOverlay.on) {
-            midiOverlay.on = false;
+          if (midiOverlay.on.getAndClear()) {
             receiver.send(new ShortMessage(ShortMessage.NOTE_ON, channel, pitch, vel), -1);
           }
-          if (midiOverlay.off) {
-            midiOverlay.off = false;
+          if (midiOverlay.off.getAndClear()) {
             receiver.send(new ShortMessage(ShortMessage.NOTE_OFF, channel, pitch, vel), -1);
           }
         } catch (Exception exception) {
