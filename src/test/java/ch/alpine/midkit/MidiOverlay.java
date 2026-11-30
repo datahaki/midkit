@@ -11,11 +11,11 @@ import javax.sound.midi.Receiver;
 import javax.sound.midi.ShortMessage;
 
 import ch.alpine.bridge.ref.FieldsEditorParam;
-import ch.alpine.bridge.ref.Fuse;
 import ch.alpine.bridge.ref.ann.ReflectionMarker;
 import ch.alpine.bridge.ref.util.DialogFieldsEditor;
 import ch.alpine.bridge.ref.util.FieldsEditor;
 import ch.alpine.bridge.swing.LookAndFeels;
+import ch.alpine.bridge.util.Fuse;
 import ch.alpine.midkit.put.MidiPutPredicate;
 
 @ReflectionMarker
