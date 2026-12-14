@@ -42,12 +42,12 @@ public class MidiListing {
 
   public MidiListing(Sequence sequence) {
     {
-      StringBuilder stringBuffer = new StringBuilder();
+      StringBuilder stringBuilder = new StringBuilder();
       float divisionType = sequence.getDivisionType();
-      stringBuffer.append("DivisionType: ");
-      stringBuffer.append(divisionType == Sequence.PPQ ? "PPQ with quarter=" : divisionType + " with res=");
-      stringBuffer.append(sequence.getResolution());
-      sortedMap.put(-1L, List.of(stringBuffer.toString()));
+      stringBuilder.append("DivisionType: ");
+      stringBuilder.append(divisionType == Sequence.PPQ ? "PPQ with quarter=" : divisionType + " with res=");
+      stringBuilder.append(sequence.getResolution());
+      sortedMap.put(-1L, List.of(stringBuilder.toString()));
     }
     int track_count = 0;
     byte nrpn_msb = 0;

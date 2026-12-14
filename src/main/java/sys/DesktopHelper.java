@@ -2,6 +2,7 @@
 package sys;
 
 import java.awt.Desktop;
+import java.io.File;
 import java.io.IOException;
 import java.net.URI;
 import java.net.URISyntaxException;
@@ -9,21 +10,42 @@ import java.nio.file.Path;
 
 public enum DesktopHelper {
   ;
-  /** can be used to open folders in explorer (without selecting any specific file in the folder)
+  /** invokes file open action.
+   * for folders this is usually the explorer/nautilus
+   * for txt files this is the text editor
+   * etc.
    * 
    * @param path */
   public static void open(Path path) {
-    try {
-      Desktop.getDesktop().open(path.toFile());
-    } catch (Exception exception) {
-      exception.printStackTrace();
-    }
+    if (Desktop.isDesktopSupported())
+      try {
+        Desktop.getDesktop().open(path.toFile());
+      } catch (Exception exception) {
+        exception.printStackTrace();
+      }
   }
 
   /** @param string is address in browser
    * @throws URISyntaxException
    * @throws IOException */
-  public static void browse(String string) throws IOException, URISyntaxException {
-    Desktop.getDesktop().browse(new URI(string));
+  public static void browse(String string) {
+    if (Desktop.isDesktopSupported())
+      try {
+        Desktop.getDesktop().browse(new URI(string));
+      } catch (Exception exception) {
+        exception.printStackTrace();
+      }
+  }
+
+  /** NOT SUPPORTED EVEN ON STANDARD PC
+   * 
+   * @param file */
+  public static void browseFileDirectory(File file) {
+    if (Desktop.isDesktopSupported())
+      try {
+        Desktop.getDesktop().browseFileDirectory(file);
+      } catch (Exception exception) {
+        exception.printStackTrace();
+      }
   }
 }

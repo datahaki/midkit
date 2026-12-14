@@ -22,6 +22,7 @@ public abstract class StandardMenu {
 
       @Override
       public void actionPerformed(ActionEvent actionEvent) {
+        // TODO what is this timing here !?
         long toc = System.nanoTime();
         if (500_000_000L < toc - tic) {
           StandardMenu standardMenu = supplier.get();

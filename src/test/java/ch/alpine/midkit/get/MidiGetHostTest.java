@@ -6,16 +6,15 @@ import java.util.Optional;
 import javax.sound.midi.MidiDevice;
 import javax.sound.midi.MidiUnavailableException;
 
-import org.junit.jupiter.api.Test;
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.ValueSource;
 
 import ch.alpine.midkit.MidiDevices;
 
 class MidiGetHostTest {
-  @Test
-  void test() throws MidiUnavailableException, InterruptedException {
-    String string = "eX [hw:2,0,1]";
-    string = "LPK25 [hw:3,0,0]";
-    // string = "eX [hw:3,0,1]";
+  @ParameterizedTest
+  @ValueSource(strings = { "VirMIDI [default]", "eX [hw:0,0,0]", "Gervill" })
+  void test(String string) throws MidiUnavailableException, InterruptedException {
     Optional<MidiDevice> optional = MidiDevices.fromName(MidiGetPredicate.INSTANCE, string);
     if (optional.isPresent()) {
       MidiDevice midiDevice = optional.orElseThrow();
