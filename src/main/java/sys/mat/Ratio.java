@@ -31,8 +31,8 @@ public record Ratio(int num, int den) {
 
   public Ratio divBoth(int factor) {
     return new Ratio( //
-        IntegerMath.divideExact(num, factor), //
-        IntegerMath.divideExact(den, factor));
+        Math.divideExact(num, factor), //
+        Math.divideExact(den, factor));
   }
 
   public Scalar toFraction() {

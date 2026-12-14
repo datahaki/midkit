@@ -1,7 +1,9 @@
 // code by jph
 package sys;
 
-public enum ThreadSleep {
+/** inspired by
+ * <a href="https://reference.wolfram.com/language/ref/Pause.html">Pause</a> */
+public enum Pause {
   ;
   private static final int factor = 1_000_000;
 

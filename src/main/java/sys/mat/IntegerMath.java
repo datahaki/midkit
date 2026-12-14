@@ -22,7 +22,7 @@ public enum IntegerMath {
   }
 
   public static int lcm(int a, int b) {
-    return Math.multiplyExact(a, divideExact(b, gcd(a, b)));
+    return Math.multiplyExact(a, Math.divideExact(b, gcd(a, b)));
   }
 
   /** @param collection non-empty
@@ -46,24 +46,5 @@ public enum IntegerMath {
     if (value < min || min + mod <= value)
       throw new RuntimeException();
     return value;
-  }
-
-  // TODO JAVA VERSION Math.ceilDiv(x, y) ?
-  public static int ceilDiv(int x, int y) {
-    final int q = x / y;
-    // if the signs are the same and modulo not zero, round up
-    if ((x ^ y) >= 0 && (q * y != x)) {
-      return q + 1;
-    }
-    return q;
-  }
-
-  // TODO JAVA VERSION
-  public static int divideExact(int x, int y) {
-    int q = x / y;
-    if ((x & y & q) >= 0) {
-      return q;
-    }
-    throw new ArithmeticException("integer overflow");
   }
 }

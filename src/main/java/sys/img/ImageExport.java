@@ -1,5 +1,5 @@
 // code by jph
-package sys.gui;
+package sys.img;
 
 import java.awt.image.BufferedImage;
 import java.io.OutputStream;

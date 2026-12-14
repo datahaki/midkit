@@ -69,6 +69,6 @@ class IntegerMathTest {
     Scalar sb = RandomVariate.of(DiscreteUniformDistribution.of(1, 10));
     int a = Scalars.intValueExact(sa);
     int b = Scalars.intValueExact(sb);
-    assertEquals(IntegerMath.ceilDiv(a, b), IntegerMath.ceilDiv(a, b));
+    assertEquals(Math.ceilDiv(a, b), Math.ceilDiv(a, b));
   }
 }
