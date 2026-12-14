@@ -11,10 +11,10 @@ public enum DesktopHelper {
   ;
   /** can be used to open folders in explorer (without selecting any specific file in the folder)
    * 
-   * @param file */
-  public static void open(Path file) {
+   * @param path */
+  public static void open(Path path) {
     try {
-      Desktop.getDesktop().open(file.toFile());
+      Desktop.getDesktop().open(path.toFile());
     } catch (Exception exception) {
       exception.printStackTrace();
     }

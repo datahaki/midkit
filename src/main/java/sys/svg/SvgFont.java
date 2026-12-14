@@ -24,8 +24,8 @@ public class SvgFont {
   private final SvgFontIndex svgFontIndex;
   private final Font font;
 
-  public SvgFont(Path file) throws Exception {
-    PathName filename = PathName.of(file);
+  public SvgFont(Path path) throws Exception {
+    PathName filename = PathName.of(path);
     svgFontIndex = new SvgFontIndex(filename.withExtension("svg"));
     try (InputStream inputStream = Files.newInputStream(filename.withExtension("otf"))) {
       font = Font.createFont(Font.TRUETYPE_FONT, inputStream);

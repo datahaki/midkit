@@ -31,10 +31,10 @@ public class MidiListing {
   final SortedMap<Long, List<String>> sortedMap = new TreeMap<>();
   final Set<Integer> nprnSet = new TreeSet<>();
 
-  /** @param file midi file
+  /** @param path midi file
    * @throws Exception if file is corrupt */
-  public static MidiListing of(Path file) throws Exception {
-    try (InputStream inputStream = Files.newInputStream(file)) {
+  public static MidiListing of(Path path) throws Exception {
+    try (InputStream inputStream = Files.newInputStream(path)) {
       Sequence sequence = MidiSystem.getSequence(inputStream);
       return new MidiListing(sequence);
     }
@@ -234,14 +234,14 @@ public class MidiListing {
     }
   }
 
-  public void exportTo(Path file) throws Exception {
-    try (PrintStream printStream = new PrintStream(Files.newOutputStream(file))) {
+  public void exportTo(Path path) throws Exception {
+    try (PrintStream printStream = new PrintStream(Files.newOutputStream(path))) {
       dump(printStream);
     }
   }
 
-  public void exportToHtml(Path file) throws Exception {
-    try (PrintStream printStream = new PrintStream(Files.newOutputStream(file))) {
+  public void exportToHtml(Path path) throws Exception {
+    try (PrintStream printStream = new PrintStream(Files.newOutputStream(path))) {
       printStream.append("<html><body><pre>\n");
       dump(printStream);
       printStream.append("</pre></body></html>\n");

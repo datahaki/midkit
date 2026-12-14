@@ -163,10 +163,10 @@ public enum Midi {
   /** invokes MidiSystem::write for file type 1
    * 
    * @param sequence
-   * @param file
+   * @param path
    * @throws Exception */
-  public static void write(Sequence sequence, Path file) throws Exception {
-    try (OutputStream outputStream = Files.newOutputStream(file)) {
+  public static void write(Sequence sequence, Path path) throws Exception {
+    try (OutputStream outputStream = Files.newOutputStream(path)) {
       MidiSystem.write(sequence, SUPPORTED_FILETYPE, outputStream);
     }
   }

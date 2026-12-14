@@ -26,10 +26,10 @@ import sys.io.XmlReader;
 public class SvgFontIndex extends XmlReader {
   private String id = null;
 
-  /** @param file svg
+  /** @param path svg
    * @throws Exception */
-  public SvgFontIndex(Path file) throws Exception {
-    try (InputStream inputStream = Files.newInputStream(file)) {
+  public SvgFontIndex(Path path) throws Exception {
+    try (InputStream inputStream = Files.newInputStream(path)) {
       read(inputStream);
     }
   }

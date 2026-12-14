@@ -41,8 +41,8 @@ class RemoteMidiPutServerTest {
       ShortMessage shortMessage = new ShortMessage(ShortMessage.NOTE_ON, 0, 64, 80);
       remoteMidiPutServer.remote_sendMessageBytes(shortMessage.getMessage(), -1);
       Thread.sleep(1000);
-      Path file = Unprotect.resourcePath("mid/bwv1086.mid");
-      byte[] bytes = Files.readAllBytes(file);
+      Path path = Unprotect.resourcePath("ch/alpine/midkit/put/bwv1086.mid");
+      byte[] bytes = Files.readAllBytes(path);
       remoteMidiPutServer.remote_startSequenceBytes(bytes);
       assertTrue(remoteMidiPutServer.remote_isRunning());
       Thread.sleep(3_000);

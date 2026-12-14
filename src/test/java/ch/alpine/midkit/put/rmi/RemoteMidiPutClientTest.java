@@ -17,6 +17,7 @@ import ch.alpine.midkit.MidiDevices;
 import ch.alpine.midkit.put.DirectMidiPut;
 import ch.alpine.midkit.put.MidiPut;
 import ch.alpine.midkit.put.MidiPutPredicate;
+import ch.alpine.tensor.ext.ResourceData;
 import ch.alpine.tensor.qty.Quantity;
 
 class RemoteMidiPutClientTest {
@@ -32,7 +33,7 @@ class RemoteMidiPutClientTest {
       Thread.sleep(200);
       midiPut.sendMessage(new ShortMessage(ShortMessage.NOTE_OFF, 0, 64, 0), -1);
       Thread.sleep(200);
-      try (InputStream inputStream = getClass().getResourceAsStream("/mid/bwv1086.mid")) {
+      try (InputStream inputStream = ResourceData.inputStream("ch/alpine/midkit/put/bwv1086.mid")) {
         // File file = HomeDirectory.file("");
         Sequence sequence = MidiSystem.getSequence(inputStream);
         midiPut.startSequence(sequence);

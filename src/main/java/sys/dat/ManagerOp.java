@@ -18,9 +18,9 @@ import ch.alpine.tensor.ext.ReadLine;
 
 public enum ManagerOp {
   ;
-  public static List<String> lines(Path file) throws FileNotFoundException, IOException {
-    file.toFile().createNewFile();
-    try (InputStream inputStream = Files.newInputStream(file)) {
+  public static List<String> lines(Path path) throws FileNotFoundException, IOException {
+    path.toFile().createNewFile();
+    try (InputStream inputStream = Files.newInputStream(path)) {
       return ReadLine.of(inputStream) //
           .filter(string -> string.startsWith("! ")) //
           .map(string -> string.substring(2)) //
@@ -29,8 +29,8 @@ public enum ManagerOp {
     }
   }
 
-  public static void manifest(List<String> list, Path file) throws FileNotFoundException, IOException {
-    try (OutputStream outputStream = Files.newOutputStream(file)) {
+  public static void manifest(List<String> list, Path path) throws FileNotFoundException, IOException {
+    try (OutputStream outputStream = Files.newOutputStream(path)) {
       lines(list.stream().map(string -> "! " + string), outputStream);
     }
   }

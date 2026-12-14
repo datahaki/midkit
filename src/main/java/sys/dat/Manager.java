@@ -23,17 +23,17 @@ public class Manager {
   public static final Charset CHARSET = StandardCharsets.UTF_8;
   // ---
   private final Properties properties = new Properties();
-  private final Path file; // place to read and possibly update properties
+  private final Path path; // place to read and possibly update properties
 
-  public Manager(Path file) {
-    this.file = file;
-    if (Objects.nonNull(file))
+  public Manager(Path path) {
+    this.path = path;
+    if (Objects.nonNull(path))
       try {
-        if (!Files.isRegularFile(file)) {
-          Files.createFile(file);
-          System.out.println("created " + file);
+        if (!Files.isRegularFile(path)) {
+          Files.createFile(path);
+          System.out.println("created " + path);
         }
-        try (BufferedReader bufferedReader = Files.newBufferedReader(file, CHARSET)) {
+        try (BufferedReader bufferedReader = Files.newBufferedReader(path, CHARSET)) {
           properties.load(bufferedReader);
         }
       } catch (Exception exception) {
@@ -46,8 +46,8 @@ public class Manager {
   }
 
   public void manifest() {
-    if (Objects.nonNull(file))
-      try (Writer writer = Files.newBufferedWriter(file, CHARSET)) {
+    if (Objects.nonNull(path))
+      try (Writer writer = Files.newBufferedWriter(path, CHARSET)) {
         SortedSet<String> sortedSet = new TreeSet<>(properties.stringPropertyNames());
         if (!sortedSet.isEmpty()) {
           for (String string : sortedSet)

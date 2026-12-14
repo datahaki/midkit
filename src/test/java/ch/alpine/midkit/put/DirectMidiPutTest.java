@@ -4,50 +4,23 @@ package ch.alpine.midkit.put;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import java.io.InputStream;
-import java.nio.file.Files;
-import java.nio.file.Path;
 import java.util.Optional;
 
 import javax.sound.midi.MidiDevice;
 import javax.sound.midi.MidiSystem;
 import javax.sound.midi.ShortMessage;
 
-import org.junit.jupiter.api.Test;
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.ValueSource;
 
 import ch.alpine.midkit.MidiDevices;
-import ch.alpine.tensor.Unprotect;
 import ch.alpine.tensor.ext.ResourceData;
 
 class DirectMidiPutTest {
-  @Test
-  void testGervill() throws Exception {
-    Optional<MidiDevice> optional = MidiDevices.fromName(MidiPutPredicate.INSTANCE, "Gervill");
-    MidiDevice midiDevice = optional.orElseThrow();
-    try (MidiPut midiPut = DirectMidiPut.of(midiDevice)) {
-      midiPut.sendMessage(new ShortMessage(ShortMessage.NOTE_ON, 0, 64, 80), -1);
-      Thread.sleep(500);
-      midiPut.sendMessage(new ShortMessage(ShortMessage.NOTE_OFF, 0, 64, 0), -1);
-      Thread.sleep(500);
-      // Path file = Unprotect.resourcePath("mid/bwv1086.mid");
-      // try (InputStream inputStream = Files.newInputStream(file)) {
-      try (InputStream inputStream = ResourceData.class.getResourceAsStream("mid/bwv1086.mid")) {
-        midiPut.startSequence(MidiSystem.getSequence(inputStream));
-      }
-      assertTrue(midiPut.isRunning());
-      Thread.sleep(3_000);
-      long tickPosition = midiPut.getTickPosition();
-      assertTrue(100 < tickPosition);
-      midiPut.stopSequencers();
-      Thread.sleep(1_000);
-      midiPut.sendMessage(new ShortMessage(ShortMessage.NOTE_ON, 0, 64, 80), -1);
-      Thread.sleep(1_000);
-      midiPut.sendMessage(new ShortMessage(ShortMessage.NOTE_OFF, 0, 64, 0), -1);
-    }
-  }
-
-  @Test
-  void testEx() throws Exception {
-    Optional<MidiDevice> optional = MidiDevices.fromName(MidiPutPredicate.INSTANCE, "eX [hw:0,0,0]");
+  @ParameterizedTest
+  @ValueSource(strings = { "VirMIDI [default]", "eX [hw:0,0,0]", "Gervill" })
+  void testEx(String midiname) throws Exception {
+    Optional<MidiDevice> optional = MidiDevices.fromName(MidiPutPredicate.INSTANCE, midiname);
     if (optional.isPresent()) {
       MidiDevice midiDevice = optional.orElseThrow();
       try (MidiPut midiPut = DirectMidiPut.of(midiDevice)) {
@@ -55,8 +28,7 @@ class DirectMidiPutTest {
         Thread.sleep(500);
         midiPut.sendMessage(new ShortMessage(ShortMessage.NOTE_OFF, 0, 64, 0), -1);
         Thread.sleep(500);
-        Path file = Unprotect.resourcePath("mid/bwv1086.mid");
-        try (InputStream inputStream = Files.newInputStream(file)) {
+        try (InputStream inputStream = ResourceData.inputStream("ch/alpine/midkit/put/bwv1086.mid")) {
           midiPut.startSequence(MidiSystem.getSequence(inputStream));
         }
         assertTrue(midiPut.isRunning());

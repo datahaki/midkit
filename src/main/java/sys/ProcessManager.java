@@ -35,8 +35,8 @@ public final class ProcessManager {
     this(List.of(processBuilder));
   }
 
-  public Process executeSafeWaitFor(Path file) throws Exception {
-    Process process = executeSafe(file);
+  public Process executeSafeWaitFor(Path path) throws Exception {
+    Process process = executeSafe(path);
     process.waitFor();
     return process;
   }
@@ -102,9 +102,9 @@ public final class ProcessManager {
     return stringBuffer.toString();
   }
 
-  public void toBatchFile(Path file) {
+  public void toBatchFile(Path path) {
     try {
-      Files.write(file, toString().getBytes());
+      Files.write(path, toString().getBytes());
     } catch (IOException e) {
       e.printStackTrace();
     }
