@@ -1,3 +1,4 @@
+// code by jph
 package ch.alpine.midkit.chorales;
 
 import java.nio.file.Path;
@@ -22,12 +23,28 @@ public enum ScoreEncoder {
     ScoreJoint0 scoreJoint0 = new ScoreJoint0(scoreArray, 0, ticks);
     int size = scoreJoint0.navigableMap.size();
     return Tensor.of(scoreJoint0.navigableMap.values().stream() //
-        .map(Joints::oneHot), size);
+        .map(Joints::oneHotLH), size);
   }
 
   public static Tensor oneHotLH(Path file) {
     Score score = ScoreIO.read(file);
     Normalization.keySignature0(score);
     return ScoreEncoder.oneHotLH(score);
+  }
+
+  public static Tensor chroma(Score score) {
+    Throw.unless(score.keySignature.equals(KeySignature.C));
+    int ticks = score.ticks();
+    ScoreArray scoreArray = ScoreArrays.create(score.voices, ticks);
+    ScoreJoint0 scoreJoint0 = new ScoreJoint0(scoreArray, 0, ticks);
+    int size = scoreJoint0.navigableMap.size();
+    return Tensor.of(scoreJoint0.navigableMap.values().stream() //
+        .map(Joints::chroma), size);
+  }
+
+  public static Tensor chroma(Path file) {
+    Score score = ScoreIO.read(file);
+    Normalization.keySignature0(score);
+    return ScoreEncoder.chroma(score);
   }
 }
